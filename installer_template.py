@@ -217,22 +217,22 @@ def install_dependencies():
         print(f"    {YELLOW}⚠ Could not check user site-packages directory{RESET}")
     
     # Required dependency
-    print("  • Installing markdown library...")
+    print("  • Installing markdown + pygments (syntax colors)...")
     try:
         # Try with --user first
-        subprocess.run([sys.executable, "-m", "pip", "install", "--user", "markdown>=3.4.0"], 
+        subprocess.run([sys.executable, "-m", "pip", "install", "--user", "markdown>=3.4.0", "pygments"], 
                       capture_output=True, check=True)
         print(f"    {GREEN}✓ markdown installed{RESET}")
     except subprocess.CalledProcessError:
         try:
             # If that fails, try with --break-system-packages --user
-            subprocess.run([sys.executable, "-m", "pip", "install", "--break-system-packages", "--user", "markdown>=3.4.0"], 
+            subprocess.run([sys.executable, "-m", "pip", "install", "--break-system-packages", "--user", "markdown>=3.4.0", "pygments"], 
                           capture_output=True, check=True)
             print(f"    {GREEN}✓ markdown installed{RESET}")
         except subprocess.CalledProcessError as e:
             print(f"    {RED}✗ Failed to install markdown{RESET}")
             print(f"    Error: {e.stderr.decode() if e.stderr else 'Unknown error'}")
-            print(f"    {YELLOW}Note: You may need to install manually: pip install --user markdown{RESET}")
+            print(f"    {YELLOW}Note: You may need to install manually: pip install --user markdown pygments{RESET}")
             if pipx_available:
                 print(f"    {YELLOW}pipx cannot install libraries. Consider using the packaged version of MDView.{RESET}")
             return False

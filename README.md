@@ -2,6 +2,8 @@
 
 A Python application to view Markdown files as rendered HTML in your system browser or a native GUI window.
 
+![MDView rendering a Markdown file with syntax-highlighted code and a table](docs/screenshot.png)
+
 ## Features
 
 - View single or multiple Markdown files simultaneously

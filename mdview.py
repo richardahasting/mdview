@@ -20,6 +20,24 @@ try:
 except ImportError:
     PYWEBVIEW_AVAILABLE = False
 
+# Code-block CSS. Pygments is optional: when present, codehilite emits token
+# spans and we add their colors; without it, blocks render plain.
+# The trailing rules always apply and must come after the Pygments defs:
+# - `pre code` undoes the inline-code padding/background (which otherwise
+#   indents only the first line of every block),
+# - the wrapper background is cleared so the page's own `pre` box shows,
+# - Pygments' 125% line-height clips underscores, so loosen it.
+try:
+    from pygments.formatters import HtmlFormatter
+    _PYGMENTS_DEFS = HtmlFormatter(style='default').get_style_defs('.codehilite')
+except ImportError:
+    _PYGMENTS_DEFS = ''
+CODE_CSS = _PYGMENTS_DEFS + """
+pre code { padding: 0; background: none; }
+.codehilite { background: none; }
+.codehilite pre { line-height: 1.45; }
+"""
+
 # Configurable cleanup delay for temporary files
 # Can be overridden via MDVIEW_CLEANUP_DELAY environment variable (in seconds)
 # Default is 30 seconds to ensure browsers have time to fully load files
@@ -292,6 +310,7 @@ def convert_markdown_string_to_html(md_content, title="Markdown Document"):
                 a:hover {{
                     text-decoration: underline;
                 }}
+                {CODE_CSS}
             </style>
         </head>
         <body>
@@ -506,6 +525,7 @@ def create_multi_file_html(markdown_files):
             a:hover {{
                 text-decoration: underline;
             }}
+            {CODE_CSS}
         </style>
         <script>
             function showTab(tabId) {{
